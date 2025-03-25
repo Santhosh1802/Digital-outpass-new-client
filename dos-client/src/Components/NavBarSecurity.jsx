@@ -10,11 +10,13 @@ export default function NavBarSecurity() {
   const handleLogout = async () => {
     persistor.purge().then(() => {
       dispatch({ type: "user/logout" });
-      navigate("/");
     });
-    await axios.delete(process.env.REACT_APP_SESSION_LOGOUT, {
+    const res=await axios.delete(process.env.REACT_APP_SESSION_LOGOUT, {
       withCredentials: true,
     });
+    if(res.data.message==="Logout successfully"){
+      navigate("/");
+    }
   };
   const items = [
     {
