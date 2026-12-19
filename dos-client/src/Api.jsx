@@ -198,7 +198,7 @@ export async function GetTransactionStatus() {
       process.env.REACT_APP_GET_ONE_TRANSACTION_STUDENT,
       { withCredentials: true }
     );
-    //console.log(res.data);
+    console.log(res.data);
     response.data = res.data.result;
   } catch (error) {
     //console.log(error);

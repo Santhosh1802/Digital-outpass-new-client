@@ -25,6 +25,7 @@ const StudentRequestOutpass = lazy(() =>import("./Pages/StudentRequestOutpass"))
 const StudentViewRequestStatus = lazy(() =>import("./Pages/StudentViewRequestStatus"));
 const StudentViewQR = lazy(() => import("./Pages/StudentViewQR"));
 const StudentFirstUpdate=lazy(()=>import("./Pages/StudentFirstUpdate"));
+const Demo = lazy(() => import("./Pages/Demo"));
 export default function App() {
   const [isDarkTheme, setIsDarkTheme] = useState(false);
   const handleThemeChange = (e) => {
@@ -39,12 +40,10 @@ export default function App() {
   }, []);
   useEffect(() => {
     const themeLink = document.getElementById("theme-link");
-    if (isDarkTheme) {
-      themeLink.href =
-        "https://unpkg.com/primereact/resources/themes/lara-light-cyan/theme.css";
-    } else {
-      themeLink.href =
-        "https://unpkg.com/primereact/resources/themes/lara-dark-cyan/theme.css";
+    if (themeLink) {
+      themeLink.href = isDarkTheme
+        ? "/themes/lara-dark-blue/theme.css"
+        : "/themes/lara-light-blue/theme.css";
     }
   }, [isDarkTheme]);
   const toast = useRef(null);
@@ -113,6 +112,7 @@ export default function App() {
             />
             <Route path="/studentviewqr" element={<StudentViewQR />} />
             <Route path="/studentfirstupdate" element={<StudentFirstUpdate toast={toast}/>}/>
+            <Route path="/demo" element={<Demo toast={toast} />} />
           </Routes>
         </Suspense>
       </BrowserRouter>

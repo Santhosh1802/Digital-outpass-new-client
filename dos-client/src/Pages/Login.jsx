@@ -140,6 +140,7 @@ export default function Login({ toast }) {
             style={{ width: "100%" }}
             placeholder="Email"
             keyfilter={"email"}
+            autoComplete="username"
           />
           <br />
           <br />
@@ -151,6 +152,7 @@ export default function Login({ toast }) {
             onChange={(e) => setPassword(e.target.value)}
             toggleMask
             feedback={false}
+            autoComplete="current-password"
             placeholder="Password"
             style={{width:"100%"}}
           />
