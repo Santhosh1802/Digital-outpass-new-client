@@ -5,6 +5,7 @@ import { ToggleButton } from "primereact/togglebutton";
 import { ProgressSpinner } from "primereact/progressspinner";
 import "./App.css";
 import CookieConsent from "react-cookie-consent";
+const Home = lazy(() => import("./Pages/Home"));
 const Login = lazy(() => import("./Pages/Login"));
 const ForgotPassword = lazy(() => import("./Pages/ForgotPassword"));
 const ResetPassword = lazy(() => import("./Pages/ResetPassword"));
@@ -80,7 +81,8 @@ export default function App() {
           This website uses cookies to enhance the user experience.{" "}
         </CookieConsent>
           <Routes>
-            <Route path="/" element={<Login toast={toast} />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login toast={toast} />} />
             <Route
               path="/forgotpassword"
               element={<ForgotPassword toast={toast} />}
